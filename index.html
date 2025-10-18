@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>توقعات كأس العرب 2025</title>
+<style>
+body { font-family: Arial, sans-serif; direction: rtl; text-align: center; background: #f4f4f4; margin:0; padding:0;}
+header { background: #004080; color: #fff; padding: 20px 0; }
+h1, h2 { margin: 0 0 10px 0; }
+.groups, .knockouts { background: #fff; margin: 20px auto; padding: 20px; max-width: 600px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; border:none; border-radius:5px;}
+footer { text-align: center; margin-top: 20px; font-size: 14px; color: #888; padding: 10px 0;}
+select { padding:5px; margin:5px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>كأس العرب 2025 - توقعاتك</h1>
+<img src="https://upload.wikimedia.org/wikipedia/en/1/1b/Arab_Cup_logo_2025.png" width="120" alt="Arab Cup 2025 Logo">
+</header>
+
+<section class="groups">
+<h2>المجموعات</h2>
+<div id="group1">
+<p>المجموعة 1: قطر، تونس، سوريا، فلسطين</p>
+<select id="g1m1">
+  <option value="">اختر الفائز</option>
+  <option value="قطر">قطر</option>
+  <option value="تونس">تونس</option>
+  <option value="تعادل">تعادل</option>
+</select>
+<select id="g1m2">
+  <option value="">اختر الفائز</option>
+  <option value="سوريا">سوريا</option>
+  <option value="فلسطين">فلسطين</option>
+  <option value="تعادل">تعادل</option>
+</select>
+</div>
+
+<div id="group2">
+<p>المجموعة 2: المغرب، السعودية، عمان، اليمن</p>
+<select id="g2m1">
+  <option value="">اختر الفائز</option>
+  <option value="المغرب">المغرب</option>
+  <option value="السعودية">السعودية</option>
+  <option value="تعادل">تعادل</option>
+</select>
+<select id="g2m2">
+  <option value="">اختر الفائز</option>
+  <option value="عمان">عمان</option>
+  <option value="اليمن">اليمن</option>
+  <option value="تعادل">تعادل</option>
+</select>
+</div>
+
+<div id="group3">
+<p>المجموعة 3: مصر، الأردن، الإمارات، الكويت</p>
+<select id="g3m1">
+  <option value="">اختر الفائز</option>
+  <option value="مصر">مصر</option>
+  <option value="الأردن">الأردن</option>
+  <option value="تعادل">تعادل</option>
+</select>
+<select id="g3m2">
+  <option value="">اختر الفائز</option>
+  <option value="الإمارات">الإمارات</option>
+  <option value="الكويت">الكويت</option>
+  <option value="تعادل">تعادل</option>
+</select>
+</div>
+
+<div id="group4">
+<p>المجموعة 4: الجزائر، العراق، البحرين، لبنان</p>
+<select id="g4m1">
+  <option value="">اختر الفائز</option>
+  <option value="الجزائر">الجزائر</option>
+  <option value="العراق">العراق</option>
+  <option value="تعادل">تعادل</option>
+</select>
+<select id="g4m2">
+  <option value="">اختر الفائز</option>
+  <option value="البحرين">البحرين</option>
+  <option value="لبنان">لبنان</option>
+  <option value="تعادل">تعادل</option>
+</select>
+</div>
+
+<section class="knockouts">
+<h2>الأدوار الإقصائية</h2>
+<select id="quarter">
+<option value="">اختر المتأهلين للربع النهائي</option>
+<option value="مثال1">الفريق 1</option>
+<option value="مثال2">الفريق 2</option>
+</select>
+<select id="semi">
+<option value="">اختر المتأهلين لنصف النهائي</option>
+<option value="مثال1">الفريق 1</option>
+<option value="مثال2">الفريق 2</option>
+</select>
+<select id="final">
+<option value="">اختر الفائز النهائي</option>
+<option value="مثال1">الفريق 1</option>
+<option value="مثال2">الفريق 2</option>
+</select>
+</section>
+
+<section>
+<button onclick="calculatePoints()">احسب نقاطك</button>
+<p id="points"></p>
+<button onclick="shareLink()">إنشاء رابط المشاركة</button>
+</section>
+
+<footer>
+تم إنشاء هذه الصفحة وتطويرها بواسطة <strong>معتز شرحبيل</strong>
+</footer>
+
+<script>
+function calculatePoints() {
+    // مثال بسيط للنقاط (يمكن تعديل النتائج الصحيحة لاحقاً)
+    let points = 0;
+    const correct = {
+        g1m1: "قطر", g1m2: "سوريا",
+        g2m1: "المغرب", g2m2: "اليمن",
+        g3m1: "مصر", g3m2: "الأردن",
+        g4m1: "الجزائر", g4m2: "لبنان"
+    };
+    for (let key in correct) {
+        let user = document.getElementById(key).value;
+        if (user === correct[key]) points += 3;
+        else if (user && user !== "") points += 1;
+    }
+    document.getElementById("points").innerText = "نقاطك: " + points;
+}
+
+function shareLink() {
+    const url = window.location.href + "?t=" + new Date().getTime();
+    navigator.clipboard.writeText(url);
+    alert("تم نسخ رابط المشاركة: " + url);
+}
+</script>
+
+</body>
+</html>
